@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Quantum Lab — QubitVerse</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#05060f" />
+  <meta property="og:title" content="Virtual Quantum Lab — QubitVerse" />
+  <meta property="og:description" content="Drag-and-drop quantum circuit simulator with live Bloch spheres, probabilities and plain-English explanations." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="description" content="Drag-and-drop quantum circuit simulator with live Bloch spheres, probabilities and plain-English explanations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/lab.css" />
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container">
+    <div class="lab-head">
+      <div>
+        <span class="eyebrow">🧪 Virtual Lab</span>
+        <h1 class="mt-1">Quantum Circuit Lab</h1>
+        <ol class="quickstart">
+          <li><span>1</span> Pick an example from <b>📂 Load an example</b></li>
+          <li><span>2</span> Press <b>▶</b> under the circuit to play it step by step</li>
+          <li><span>3</span> Press <b>▶ Run 1024 shots</b> to measure it</li>
+        </ol>
+        <p class="muted small">Or build your own: drag a gate onto a wire (or tap a gate, then tap a wire). New here? <a href="guide.html#run">Read the 4-click guide</a>.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="helpBtn">❓ Quick tour</button>
+    </div>
+
+    <div id="limitBanner" class="banner hidden"></div>
+    <div id="exampleCard" class="example-card hidden" role="region" aria-label="About this example"></div>
+
+    <div class="toolbar">
+      <select class="input" id="templateSel" aria-label="Load an example"></select>
+      <div class="sep"></div>
+      <div class="qcount">Qubits
+        <button class="icon-btn" id="qMinus" title="Remove qubit">−</button>
+        <b id="qNum">2</b>
+        <button class="icon-btn" id="qPlus" title="Add qubit">+</button>
+      </div>
+      <div class="sep"></div>
+      <button class="icon-btn" id="undoBtn" title="Undo (Ctrl+Z)">↶</button>
+      <button class="icon-btn" id="redoBtn" title="Redo (Ctrl+Y)">↷</button>
+      <button class="icon-btn" id="clearBtn" title="Clear circuit">🗑</button>
+      <div class="sep"></div>
+      <button class="btn btn-sm" id="saveBtn">💾 Save</button>
+      <button class="btn btn-sm" id="shareBtn">🔗 Share</button>
+      <button class="btn btn-sm" id="codeBtn">&lt;/&gt; Qiskit code</button>
+    </div>
+
+    <div class="lab-grid">
+      <!-- Sidebar -->
+      <aside>
+        <div class="panel">
+          <div class="panel-title">Gates</div>
+          <div id="palette"></div>
+          <p class="palette-hint">Tip: double-click a placed gate to delete it. Press <span class="kbd">Del</span> to delete the selected gate.</p>
+        </div>
+        <div class="panel mt-2 inspector" id="inspector">
+          <div class="panel-title">Inspector</div>
+          <p class="muted" style="font-size:.86rem">Click any gate on the circuit to see what it does and adjust it.</p>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <section style="min-width:0">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Circuit</span>
+            <span id="statusText" style="text-transform:none;letter-spacing:0;font-weight:500"></span>
+          </div>
+          <div class="board-wrap"><div class="board" id="board"></div></div>
+          <div class="stepbar">
+            <button class="icon-btn" id="stFirst" title="Start">⏮</button>
+            <button class="icon-btn" id="stPrev" title="Previous step">◀</button>
+            <button class="icon-btn" id="stPlay" title="Play step by step">▶</button>
+            <button class="icon-btn" id="stNext" title="Next step">▶|</button>
+            <button class="icon-btn" id="stLast" title="End">⏭</button>
+            <input type="range" id="stRange" min="0" value="0" aria-label="Step" />
+            <span class="step-label" id="stLabel"></span>
+          </div>
+        </div>
+
+        <div class="lab-row">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Measurement results</span>
+              <div class="seg" id="histSeg"><button data-m="prob" class="active">Probabilities</button><button data-m="shots">Shots</button></div>
+            </div>
+            <div id="hist"></div>
+            <div class="flex gap-1 items-center mt-2 wrap">
+              <button class="btn btn-primary btn-sm" id="runBtn">▶ Run 1024 shots</button>
+              <label class="checkbox"><input type="checkbox" id="hideZeros" /> Hide zero outcomes</label>
+            </div>
+            <div class="noise-box" id="noiseBox">
+              <label>Gate noise: <b id="gNoiseV">0%</b> <span class="tag tag-pro" style="font-size:.6rem">PRO</span><input type="range" id="gNoise" min="0" max="20" value="0" /></label>
+              <label>Readout error: <b id="rNoiseV">0%</b> <span class="tag tag-pro" style="font-size:.6rem">PRO</span><input type="range" id="rNoise" min="0" max="20" value="0" /></label>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>Bloch spheres</span><span style="text-transform:none;letter-spacing:0;font-weight:500">drag to rotate</span></div>
+            <div class="bloch-grid" id="blochGrid"></div>
+          </div>
+        </div>
+
+        <div class="panel mt-2">
+          <div class="tabbar" id="tabbar">
+            <button data-tab="explain" class="active">💡 What's happening?</button>
+            <button data-tab="state">📐 State vector</button>
+            <button data-tab="missions">🎯 Missions</button>
+          </div>
+          <div id="tab-explain"></div>
+          <div id="tab-state" class="hidden"></div>
+          <div id="tab-missions" class="hidden"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <div class="modal-back" id="modal"><div class="modal" id="modalBody"></div></div>
+
+  <div id="footer"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game.js"></script>
+  <script src="assets/js/quantum.js"></script>
+  <script src="assets/js/bloch.js"></script>
+  <script src="assets/js/lab.js"></script>
+</body>
+</html>

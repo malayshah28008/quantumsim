@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — QubitVerse Pro</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#05060f" />
+  <meta name="description" content="Upgrade to QubitVerse Pro: full 5-qubit lab, every advanced lesson and project, noise simulation and certificates." />
+  <meta property="og:title" content="Checkout — QubitVerse Pro" />
+  <meta property="og:description" content="Upgrade to QubitVerse Pro: full 5-qubit lab, every advanced lesson and project, noise simulation and certificates." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .co-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; align-items: start; padding: 40px 0 20px; }
+    @media (max-width: 900px) { .co-grid { grid-template-columns: 1fr; } }
+    .summary-row { display: flex; justify-content: space-between; padding: 10px 0; color: var(--text-2); }
+    .summary-row.total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 16px; color: var(--text); font-weight: 700; font-size: 1.15rem; }
+    .card-input { position: relative; }
+    .card-input .brand { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: .75rem; font-weight: 800; color: var(--muted); letter-spacing: .05em; }
+    .demo-banner { background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.35); color: #fde68a; border-radius: 12px; padding: 12px 14px; font-size: .88rem; margin-bottom: 20px; }
+    .secure { display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--muted); font-size: .82rem; margin-top: 14px; }
+    .cc-preview {
+      aspect-ratio: 1.6; border-radius: 18px; padding: 22px; margin-bottom: 24px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #2b1b72, #0e7490); box-shadow: var(--shadow); font-family: var(--mono); max-width: 380px;
+    }
+    .cc-preview::after { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; right: -80px; top: -90px; background: rgba(255,255,255,.08); }
+    .cc-num { font-size: 1.25rem; letter-spacing: .12em; margin-top: 46px; }
+    .cc-foot { display: flex; justify-content: space-between; margin-top: 20px; font-size: .8rem; opacity: .85; text-transform: uppercase; }
+    .chip-ico { width: 42px; height: 30px; border-radius: 6px; background: linear-gradient(135deg,#fde68a,#d97706); }
+    .success-wrap { text-align: center; padding: 40px 0 60px; }
+    .receipt { max-width: 520px; margin: 26px auto 0; text-align: left; }
+    .receipt dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 16px 0 12px; }
+    .receipt dt { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .receipt dd { font-weight: 600; font-family: var(--mono); font-size: .9rem; word-break: break-all; }
+    .unlocked-now { text-align: left; }
+    .unlocked-now .card { display: flex; flex-direction: column; gap: 6px; color: var(--text); }
+    .un-ico { font-size: 2rem; }
+    .success-wrap .big { font-size: 4rem; }
+    .spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container">
+    <ol class="stepper" id="stepper" aria-label="Upgrade progress">
+      <li class="done"><span class="dot">✓</span>Account</li>
+      <li class="now"><span class="dot">2</span>Payment</li>
+      <li><span class="dot">3</span>Start learning</li>
+    </ol>
+    <div id="checkout" class="co-grid">
+      <!-- Payment form -->
+      <div class="card">
+        <a href="pricing.html" class="small muted">← Back to plans</a>
+        <h2 style="font-size:1.6rem" class="mt-1">Upgrade to Quantum Pro</h2>
+        <p class="muted mb-3">Unlock 5-qubit circuits, noise simulation, every lesson and all Pro projects.</p>
+
+        <!-- Stripe mode -->
+        <div id="stripeMode" class="hidden">
+          <p class="text-2 mb-2">You'll be taken to our secure payment partner <b>Stripe</b> to complete your subscription. Card details never touch our servers.</p>
+          <button class="btn btn-primary btn-block btn-lg" id="stripeBtn">🔒 Continue to secure payment — $<span class="pp"></span>/mo</button>
+        </div>
+
+        <!-- Demo mode -->
+        <form id="payForm" class="hidden" novalidate>
+          <div class="demo-banner">🧪 <b>Demo checkout</b> — no real payment is taken. Use test card <span class="kbd">4242 4242 4242 4242</span>, any future expiry date and any CVC.</div>
+          <div class="cc-preview" aria-hidden="true">
+            <div class="flex between items-center"><div class="chip-ico"></div><b id="ccBrand" style="font-size:.9rem">CARD</b></div>
+            <div class="cc-num" id="ccNum">•••• •••• •••• ••••</div>
+            <div class="cc-foot"><span id="ccName">Your name</span><span id="ccExp">MM/YY</span></div>
+          </div>
+          <div class="form-group"><label for="email">Email</label><input class="input" id="email" type="email" readonly /></div>
+          <div class="form-group"><label for="name">Name on card</label><input class="input" id="name" autocomplete="cc-name" placeholder="Ada Lovelace" /><div class="form-error" data-for="name"></div></div>
+          <div class="form-group"><label for="num">Card number</label>
+            <div class="card-input"><input class="input" id="num" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23" /><span class="brand" id="brandTag"></span></div>
+            <div class="form-error" data-for="num"></div></div>
+          <div class="form-row">
+            <div class="form-group"><label for="exp">Expiry</label><input class="input" id="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" /><div class="form-error" data-for="exp"></div></div>
+            <div class="form-group"><label for="cvc">CVC</label><input class="input" id="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" /><div class="form-error" data-for="cvc"></div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="country">Country</label>
+              <select class="input" id="country"><option>United States</option><option>India</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Germany</option><option>Singapore</option><option>Other</option></select></div>
+            <div class="form-group"><label for="zip">ZIP / Postal code</label><input class="input" id="zip" autocomplete="postal-code" placeholder="94103" /><div class="form-error" data-for="zip"></div></div>
+          </div>
+          <label class="checkbox mb-2"><input type="checkbox" id="agree" /> I authorise QubitVerse to charge $<span class="pp"></span> every month until I cancel.</label>
+          <div class="form-error" data-for="agree"></div>
+          <button class="btn btn-primary btn-block btn-lg mt-1" type="submit" id="payBtn">Pay $<span class="pp"></span> &amp; upgrade</button>
+        </form>
+        <div class="secure" id="secureNote">🔒 Payments are processed by Stripe · Cancel anytime from your dashboard</div>
+        <p class="muted center" style="font-size:.8rem;margin-top:6px">By subscribing you agree to the <a href="legal.html#terms">Terms</a> and <a href="legal.html#refunds">Refund policy</a>. 7-day money-back on your first payment.</p>
+      </div>
+
+      <!-- Order summary -->
+      <aside>
+        <div class="card">
+          <div class="flex between items-center"><h3>Order summary</h3><span class="tag tag-pro">PRO</span></div>
+          <p class="small muted mt-1">Signed in as <b id="whoami"></b></p>
+          <div class="summary-row mt-1"><span>Quantum Pro — monthly</span><span>$<span class="pp"></span>.00</span></div>
+          <div class="summary-row total"><span>Due today</span><span>$<span class="pp"></span>.00</span></div>
+          <p class="muted" style="font-size:.84rem">Then $<span class="pp"></span>/month on the same day each month. Next charge on <b id="nextDate"></b>. Cancel anytime and keep Pro until the period ends.</p>
+          <ul class="feature-list" style="margin-bottom:0">
+            <li>Lab up to 5 qubits + all templates</li>
+            <li>Noise simulation</li>
+            <li>All Advanced &amp; Pro lessons</li>
+            <li>CHSH, Grover &amp; Teleportation projects</li>
+            <li>Unlimited saved circuits</li>
+            <li>Certificate of completion</li>
+          </ul>
+          <p class="small muted">Your XP, rank, badges and saved circuits carry over.</p>
+        </div>
+        <div class="card mt-2" style="padding:20px">
+          <b>🏫 Buying for a class?</b>
+          <p style="font-size:.9rem" class="mt-1">Institutions get volume pricing and instructor tools. <a href="facility.html#contact">Talk to us →</a></p>
+        </div>
+      </aside>
+    </div>
+
+    <div id="success" class="success-wrap hidden">
+      <div class="big">🎉</div>
+      <h1 style="font-size:2.4rem" class="mt-2">Welcome to <span class="grad-text">Quantum Pro</span>!</h1>
+      <p class="lead mt-1" style="margin:12px auto">Everything is unlocked on your account. Here's where to start.</p>
+
+      <div class="receipt card" id="receipt">
+        <div class="flex between items-center"><b>🧾 Receipt</b><span class="tag tag-pro">PRO · ACTIVE</span></div>
+        <dl>
+          <div><dt>Reference</dt><dd id="rcRef"></dd></div>
+          <div><dt>Amount</dt><dd id="rcAmt"></dd></div>
+          <div><dt>Account</dt><dd id="rcEmail"></dd></div>
+          <div><dt>Next billing</dt><dd id="rcNext"></dd></div>
+        </dl>
+        <p class="small muted">Invoices and cancellation are always in your <a href="dashboard.html">dashboard</a>.</p>
+      </div>
+
+      <h3 class="mt-4 mb-2">Unlocked just now</h3>
+      <div class="grid grid-4 unlocked-now">
+        <a class="card card-hover" href="lab.html#t=ghz"><div class="un-ico">🧪</div><b>5-qubit lab</b><p class="small">Start with a 3-qubit GHZ state, then add noise.</p><span class="fs-foot">Open lab →</span></a>
+        <a class="card card-hover" href="lesson.html?id=teleportation"><div class="un-ico">🎓</div><b>Pro lessons</b><p class="small">Begin the Advanced track with quantum teleportation.</p><span class="fs-foot">Start lesson →</span></a>
+        <a class="card card-hover" href="projects.html#grover"><div class="un-ico">🚀</div><b>Pro projects</b><p class="small">Grover's search, the Bell test and teleportation.</p><span class="fs-foot">See projects →</span></a>
+        <a class="card card-hover" href="learn.html"><div class="un-ico">🏆</div><b>Your path</b><p class="small">Finish every track to earn your certificate.</p><span class="fs-foot">Continue →</span></a>
+      </div>
+      <div class="flex gap-2 mt-3" style="justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary btn-lg" href="lab.html#t=teleport">🧪 Try teleportation in the lab</a>
+        <a class="btn btn-ghost btn-lg" href="dashboard.html">Go to dashboard</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

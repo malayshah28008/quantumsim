@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Quantum Computing — Basic to Pro | QubitVerse</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#05060f" />
+  <meta property="og:title" content="Learn Quantum Computing — Basic to Pro | QubitVerse" />
+  <meta property="og:description" content="A tracked learning path from basic to pro: lessons, worked examples, quizzes, tutorials and blog articles on quantum computing." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="description" content="A tracked learning path from basic to pro: lessons, worked examples, quizzes, tutorials and blog articles on quantum computing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="nav"></div>
+
+  <header class="page-head container">
+    <span class="eyebrow">📚 Learning path</span>
+    <h1>From <span class="grad-text">zero to quantum pro</span></h1>
+    <p class="lead">Short lessons with worked examples, quizzes and one-click lab exercises. Your progress, XP and streak are tracked automatically.</p>
+  </header>
+
+  <main class="container">
+    <a class="start-banner reveal" href="guide.html" id="startBanner">
+      <span class="sb-ico">🚀</span>
+      <span><b>New here? Start with the 10-minute guide.</b><br><span class="muted">What the H, X, S gates and the W state are, and how to run your first example, step by step.</span></span>
+      <span class="btn btn-sm btn-primary">Start here →</span>
+    </a>
+
+    <!-- Rank + daily challenge -->
+    <section class="grid grid-2 mt-3 game-row">
+      <div id="rankCard"></div>
+      <div id="daily"></div>
+    </section>
+
+    <!-- Progress overview -->
+    <section class="stat-tiles mt-3" id="stats"></section>
+    <div id="guestNote" class="card mt-2 hidden" style="padding:16px 20px">
+      <div class="flex between items-center wrap gap-2">
+        <span class="text-2">👋 You're learning as a guest. <b>Create a free account</b> to keep your XP, rank and badges under your name and to save circuits.</span>
+        <a href="signin.html?mode=signup&next=learn.html" class="btn btn-sm btn-primary">Create free account</a>
+      </div>
+    </div>
+
+    <!-- Featured stories -->
+    <section class="section-sm">
+      <h2 style="font-size:1.8rem">Quantum, explained with everyday things</h2>
+      <p class="muted mb-3">Free full-length articles, each with an interactive demo you can play with.</p>
+      <div class="grid grid-4" id="featured"></div>
+    </section>
+
+    <!-- Tracks -->
+    <section class="section-sm">
+      <div class="flex between items-center wrap gap-2 mb-3">
+        <h2 style="font-size:1.8rem">Your tracks</h2>
+        <a id="continueBtn" class="btn btn-primary" href="#">Continue learning →</a>
+      </div>
+      <div class="grid grid-4" id="tracks"></div>
+    </section>
+
+    <!-- Badges -->
+    <section class="section-sm" style="padding-top:10px">
+      <h2 style="font-size:1.8rem">Achievements</h2>
+      <p class="muted mb-2">Badges unlock automatically as you learn, play and experiment.</p>
+      <div class="badges" id="badges"></div>
+    </section>
+
+    <!-- Blog -->
+    <section class="section-sm" id="blog">
+      <h2 style="font-size:1.8rem">Lessons, tutorials &amp; articles</h2>
+      <p class="muted mb-3">Every topic in one place. Articles and tutorials are free for everyone.</p>
+      <div class="filters">
+        <input class="input" id="search" placeholder="🔍 Search topics — e.g. entanglement, Grover, Bloch…" style="max-width:360px" />
+        <div class="flex gap-1 wrap" id="levelChips"></div>
+        <div class="flex gap-1 wrap" id="typeChips"></div>
+      </div>
+      <div class="grid grid-3" id="posts"></div>
+      <p class="muted center mt-3 hidden" id="noPosts">No posts match your search.</p>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game.js"></script>
+  <script src="assets/js/lessons-data.js"></script>
+  <script src="assets/js/articles-data.js"></script>
+  <script src="assets/js/learn.js"></script>
+</body>
+</html>

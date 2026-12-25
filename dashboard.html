@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — QubitVerse</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#05060f" />
+  <meta name="description" content="Your QubitVerse dashboard: rank, XP, badges, daily challenge, saved circuits and certificate." />
+  <meta property="og:title" content="Dashboard — QubitVerse" />
+  <meta property="og:description" content="Your QubitVerse dashboard: rank, XP, badges, daily challenge, saved circuits and certificate." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 960px) { .dash-grid { grid-template-columns: 1fr; } }
+    .lv-row { display: grid; grid-template-columns: 150px 1fr 54px; gap: 14px; align-items: center; padding: 10px 0; }
+    .lv-row .pct { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
+    .circ { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .circ:last-child { border-bottom: none; }
+    .circ .ci { width: 40px; height: 40px; border-radius: 10px; background: rgba(34,211,238,.1); display: grid; place-items: center; flex-shrink: 0; }
+    .circ .grow { flex: 1; min-width: 0; }
+    .circ .grow b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .plan-box { background: linear-gradient(135deg, rgba(124,92,255,.18), rgba(34,211,238,.08)); }
+    .inv { display: flex; justify-content: space-between; font-size: .86rem; padding: 6px 0; color: var(--text-2); }
+    .activity { display: flex; gap: 4px; align-items: flex-end; height: 70px; margin-top: 12px; }
+    .activity .d { flex: 1; background: var(--surface-2); border-radius: 4px 4px 0 0; min-height: 3px; position: relative; }
+    .activity .d.on { background: var(--primary); }
+    .activity .d:hover::after { content: attr(data-t); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--surface-solid); border: 1px solid var(--border-strong); padding: 4px 8px; border-radius: 6px; font-size: .72rem; white-space: nowrap; z-index: 5; }
+    /* Certificate */
+    .cert { background: #fdfcf7; color: #1d1b3a; border-radius: 10px; padding: 46px; text-align: center; border: 10px double #7c5cff; font-family: Georgia, serif; }
+    .cert h2 { font-size: 2.1rem; color: #3b2a8a; }
+    .cert .who { font-size: 2rem; font-style: italic; border-bottom: 1px solid #aaa; display: inline-block; padding: 0 30px 6px; margin: 16px 0; }
+    @media print {
+      body * { visibility: hidden; } #certPrint, #certPrint * { visibility: visible; }
+      #certPrint { position: fixed; inset: 0; margin: 40px; }
+      #stars { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container" style="padding-top:44px">
+    <div class="flex between items-center wrap gap-2 mb-3">
+      <div>
+        <span class="muted" id="greetSmall"></span>
+        <h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem)" id="greet"></h1>
+      </div>
+      <div class="flex gap-1 wrap"><a href="lab.html" class="btn">🧪 Open lab</a><a href="learn.html" class="btn btn-primary" id="contBtn">Continue learning →</a></div>
+    </div>
+
+    <section class="grid grid-2 game-row">
+      <div id="rankCard"></div>
+      <div id="daily"></div>
+    </section>
+
+    <section class="stat-tiles mt-3" id="stats"></section>
+
+    <div class="dash-grid mt-3">
+      <div>
+        <div class="card">
+          <div class="flex between items-center"><h3>📈 Learning progress</h3><a href="learn.html" style="font-size:.88rem">View path →</a></div>
+          <div id="levels" class="mt-1"></div>
+        </div>
+
+        <div class="card mt-2">
+          <h3>🗓 Activity — last 14 days</h3>
+          <p class="muted" style="font-size:.85rem">Lessons, articles, tutorials and missions completed per day.</p>
+          <div class="activity" id="activity"></div>
+        </div>
+
+        <div class="card mt-2">
+          <div class="flex between items-center"><h3>💾 Saved circuits</h3><span class="muted" style="font-size:.85rem" id="circCount"></span></div>
+          <div id="circuits" class="mt-1"></div>
+        </div>
+
+        <div class="card mt-2">
+          <div class="flex between items-center mb-2"><h3>🏅 Badges</h3><span class="muted" style="font-size:.85rem" id="badgeCount"></span></div>
+          <div class="badges" id="badges"></div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card plan-box" id="planBox"></div>
+
+        <div class="card mt-2" id="certBox"></div>
+
+        <div class="card mt-2">
+          <h3 class="mb-2">👤 Profile</h3>
+          <form id="profileForm">
+            <div class="form-group"><label for="pName">Name</label><input class="input" id="pName" /></div>
+            <div class="form-group"><label for="pRole">Role</label>
+              <select class="input" id="pRole"><option value="student">Student</option><option value="educator">Teacher / Professor</option><option value="institution">Institution admin</option><option value="enthusiast">Enthusiast</option></select></div>
+            <button class="btn btn-block" type="submit">Save profile</button>
+          </form>
+          <button class="btn btn-danger btn-block btn-sm mt-2" id="resetBtn">Reset learning progress</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal-back" id="modal"><div class="modal" id="modalBody" style="width:min(760px,100%)"></div></div>
+
+  <div id="footer"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game.js"></script>
+  <script src="assets/js/lessons-data.js"></script>
+  <script src="assets/js/articles-data.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

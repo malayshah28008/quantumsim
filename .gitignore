@@ -1,0 +1,7 @@
+node_modules/
+tests/node_modules
+tests/package-lock.json
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

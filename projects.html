@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Quantum Projects — QubitVerse</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#05060f" />
+  <meta property="og:title" content="Interactive Quantum Projects — QubitVerse" />
+  <meta property="og:description" content="Hands-on animated quantum projects: entanglement, superposition, Bloch sphere, interference, Grover search and teleportation." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="description" content="Hands-on animated quantum projects: entanglement, superposition, Bloch sphere, interference, Grover search and teleportation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .proj-nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
+    .proj-nav a { padding: 9px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); font-size: .9rem; font-weight: 500; }
+    .proj-nav a:hover { border-color: var(--primary); color: var(--text); }
+    .project { padding: 60px 0; border-top: 1px solid var(--border); scroll-margin-top: 70px; }
+    .proj-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 30px; align-items: start; }
+    @media (max-width: 960px) { .proj-grid { grid-template-columns: 1fr; } }
+    .stage { position: relative; background: radial-gradient(circle at 50% 40%, rgba(124,92,255,.12), rgba(0,0,0,.25)); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .stage canvas { width: 100%; height: 380px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .stat b { display: block; font-size: 1.4rem; font-family: var(--mono); }
+    .stat span { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .learn-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-top: 18px; }
+    .learn-box h4 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--cyan); margin-bottom: 8px; }
+    .learn-box ul { padding-left: 18px; color: var(--text-2); font-size: .93rem; }
+    .proj-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .proj-title h2 { font-size: 2rem; }
+    .pro-wrap { position: relative; }
+    .lock-overlay { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); background: rgba(7,10,26,.55); border-radius: var(--radius-lg); }
+    .lock-card { text-align: center; max-width: 380px; padding: 30px; }
+    .lock-card .lk { font-size: 2.6rem; }
+    input[type=range] { accent-color: var(--primary); width: 100%; }
+    .chsh-meter { height: 14px; border-radius: 999px; background: rgba(255,255,255,.08); position: relative; margin: 26px 0 8px; }
+    .chsh-meter .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--grad-warm); transition: width .8s ease; }
+    .chsh-meter .mark { position: absolute; top: -22px; transform: translateX(-50%); font-size: .72rem; color: var(--text-2); white-space: nowrap; }
+    .chsh-meter .mark::after { content: ""; position: absolute; left: 50%; top: 18px; width: 2px; height: 22px; background: rgba(255,255,255,.5); }
+    .tp-steps { display: flex; gap: 6px; margin: 14px 0; flex-wrap: wrap; }
+    .tp-steps button { flex: 1; min-width: 60px; }
+    .tp-steps button.active { background: var(--grad); color: #fff; }
+    .tp-spheres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px; }
+    .tp-spheres > div { text-align: center; }
+    .tp-spheres canvas { width: 100%; aspect-ratio: 1; }
+    .tp-spheres .who { font-size: .8rem; color: var(--text-2); font-family: var(--mono); }
+    .narr { min-height: 120px; }
+    /* Roadmap + "after this project" outcome boxes (content from OUTCOMES in projects.js) */
+    .roadmap { padding: 8px 0 40px; scroll-margin-top: 90px; }
+    .rm-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; counter-reset: none; }
+    .rm-list a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
+    .rm-list a:hover { border-color: var(--primary, #7c5cff); transform: translateY(-2px); }
+    .rm-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #7c5cff, #22d3ee); color: #fff; font-weight: 800; font-size: .9rem; }
+    .rm-end .rm-n { background: rgba(255,255,255,.08); }
+    .rm-top { font-size: .98rem; } .rm-top .tag { margin-left: 4px; }
+    .rm-idea { font-size: .8rem; color: var(--cyan); text-transform: uppercase; letter-spacing: .06em; }
+    .rm-get { font-size: .88rem; color: var(--text-2); }
+    .outcome { margin: 0 0 22px; padding: 16px 20px; border-radius: var(--radius); border: 1px solid rgba(34, 211, 238, .25); background: linear-gradient(135deg, rgba(124, 92, 255, .08), rgba(34, 211, 238, .06)); }
+    .oc-step { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--cyan); margin-bottom: 10px; font-weight: 700; }
+    .oc-grid { display: grid; grid-template-columns: 1.3fr 1.2fr .8fr; gap: 20px; }
+    .oc-grid h4 { font-size: .9rem; margin-bottom: 6px; }
+    .oc-grid ul { padding-left: 18px; margin: 0; } .oc-grid li, .oc-grid p { color: var(--text-2); font-size: .9rem; line-height: 1.5; margin: 0 0 3px; }
+    @media (max-width: 820px) { .oc-grid { grid-template-columns: 1fr; gap: 12px; } }
+    #chshWrap, .project { scroll-margin-top: 90px; }
+  </style>
+</head>
+<body>
+  <div id="nav"></div>
+
+  <header class="page-head center container">
+    <span class="eyebrow">⚛ Hands-on Projects</span>
+    <h1>See quantum physics <span class="grad-text">come alive</span></h1>
+    <p class="lead" style="margin:0 auto">Seven hands-on experiments, in the order to do them. Each one adds one new idea, tells you <b>what you can do afterwards</b> and <b>where it's used in the real world</b>, and links straight into the lab.</p>
+    <nav class="proj-nav">
+      <a href="#roadmap">🗺️ Roadmap</a><a href="#coin">① Superposition</a><a href="#bloch">② Bloch Sphere</a><a href="#interference">③ Interference</a>
+      <a href="#entanglement">④ Entanglement</a><a href="#chshWrap">⑤ Bell test</a><a href="#grover">⑥ Grover Search</a><a href="#teleport">⑦ Teleportation</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Roadmap + "what you walk away with" boxes are filled from OUTCOMES in projects.js -->
+    <section class="roadmap" id="roadmap" aria-label="Project roadmap"></section>
+
+    <!-- 1. COIN -->
+    <section class="project" id="coin">
+      <div class="proj-title"><h2>🪙 Superposition: the Quantum Coin</h2><span class="tag tag-basic">Free</span></div>
+      <p class="lead mb-3">A classical coin is heads <i>or</i> tails — we just don't know which. A qubit in superposition is genuinely both until measured. Flip once and they look the same… flip twice and quantum magic happens.</p>
+      <div class="proj-grid">
+        <div>
+          <div class="stage"><canvas id="coinCanvas"></canvas></div>
+          <div class="controls">
+            <button class="btn btn-sm" id="coinClassic">🎲 Classical: flip twice</button>
+            <button class="btn btn-sm" id="coinQ1">⚛ Quantum: H → measure</button>
+            <button class="btn btn-primary btn-sm" id="coinQ2">⚛ Quantum: H → H → measure</button>
+            <button class="btn btn-ghost btn-sm" id="coinReset">Reset</button>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><b id="c0">0</b><span>Result 0</span></div>
+            <div class="stat"><b id="c1">0</b><span>Result 1</span></div>
+            <div class="stat"><b id="cMode">–</b><span>Mode</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Why does H → H always give 0?</h3>
+          <p class="mt-1">The first H creates <code>(|0⟩ + |1⟩)/√2</code>. The second H turns |0⟩ into <code>(|0⟩+|1⟩)/√2</code> and |1⟩ into <code>(|0⟩−|1⟩)/√2</code>. Add them up: the |1⟩ parts <b>cancel</b> and the |0⟩ parts <b>reinforce</b>.</p>
+          <p class="mt-1">This is <b>interference</b> — amplitudes can be negative, so possibilities can cancel out. It's the secret ingredient behind every quantum algorithm.</p>
+          <div class="learn-box"><h4>You'll learn</h4><ul><li>Superposition vs. ignorance</li><li>Amplitudes vs. probabilities</li><li>Constructive & destructive interference</li></ul></div>
+          <div class="flex gap-1 mt-2 wrap"><a class="btn btn-sm btn-primary" href="lab.html#t=interference">Try it in the lab →</a><a class="btn btn-sm btn-ghost" href="lesson.html?id=superposition">Read the lesson</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLOCH -->
+    <section class="project" id="bloch">
+      <div class="proj-title"><h2>🌐 Bloch Sphere Explorer</h2><span class="tag tag-basic">Free</span></div>
+      <p class="lead mb-3">Every single-qubit state is a point on a sphere. Tap gates and watch the arrow rotate — this is how physicists picture a qubit.</p>
+      <div class="proj-grid">
+        <div>
+          <div class="stage"><canvas id="blochBig" style="height:420px"></canvas></div>
+          <div class="controls" id="blochGates"></div>
+        </div>
+        <div class="card">
+          <h3>State</h3>
+          <div class="mt-1 mb-2" id="blochState" style="font-family:var(--mono);font-size:1.1rem;color:var(--cyan)"></div>
+          <label class="muted" style="font-size:.88rem">θ (polar) = <b id="thV">0°</b></label><input type="range" id="thR" min="0" max="180" value="0" />
+          <label class="muted mt-1" style="font-size:.88rem;display:block">φ (phase) = <b id="phV">0°</b></label><input type="range" id="phR" min="0" max="360" value="0" />
+          <div class="mt-2"><div class="flex between" style="font-size:.85rem"><span>P(0)</span><b id="p0V">100%</b></div><div class="progress mt-1"><div id="p0B" style="width:100%"></div></div></div>
+          <div class="mt-1"><div class="flex between" style="font-size:.85rem"><span>P(1)</span><b id="p1V">0%</b></div><div class="progress mt-1"><div id="p1B" style="width:0"></div></div></div>
+          <div class="learn-box"><h4>Read the sphere</h4><ul><li>North pole = |0⟩, south pole = |1⟩</li><li>Equator = equal superposition; position around it = <b>phase</b></li><li>Gates are rotations: X = 180° about X, H = 180° about the X+Z diagonal</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERFERENCE -->
+    <section class="project" id="interference">
+      <div class="proj-title"><h2>🌊 Photon Interferometer</h2><span class="tag tag-basic">Free</span></div>
+      <p class="lead mb-3">A single photon hits a beam splitter and takes <b>both paths</b> at once. Shift the phase on one path and watch which detector clicks. Block a path and the interference disappears.</p>
+      <div class="proj-grid">
+        <div>
+          <div class="stage"><canvas id="mzCanvas"></canvas></div>
+          <div class="controls" style="align-items:center">
+            <label style="flex:1;min-width:200px;font-size:.9rem">Phase shift φ = <b id="mzPhV">0°</b><input type="range" id="mzPh" min="0" max="360" value="0" /></label>
+            <label class="checkbox"><input type="checkbox" id="mzBlock" /> Block upper path (which-path)</label>
+            <button class="btn btn-ghost btn-sm" id="mzReset">Reset counts</button>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><b id="mzD0">0</b><span>Detector A</span></div>
+            <div class="stat"><b id="mzD1">0</b><span>Detector B</span></div>
+            <div class="stat"><b id="mzTh">100% / 0%</b><span>Theory A / B</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>One photon, two paths</h3>
+          <p class="mt-1">With no phase shift, the two paths recombine so that every photon reaches <b>Detector A</b> — the paths to B cancel. Change φ and the odds follow <code>P(A) = cos²(φ/2)</code>.</p>
+          <p class="mt-1">Block one path and you've learned “which way” the photon went. The interference vanishes and the detectors split 50/50. Information destroys superposition!</p>
+          <div class="learn-box"><h4>You'll learn</h4><ul><li>The Mach–Zehnder interferometer</li><li>Phase as a physical knob</li><li>Why measurement destroys interference</li></ul></div>
+          <div class="flex gap-1 mt-2 wrap"><a class="btn btn-sm btn-primary" href="lab.html#t=phase">Same idea in the lab →</a><a class="btn btn-sm btn-ghost" href="lesson.html?id=interference">Read the lesson</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ENTANGLEMENT (+ 5. CHSH) -->
+    <section class="project" id="entanglement">
+      <div class="proj-title"><h2>🔗 Quantum Entanglement</h2><span class="tag tag-basic">Free</span><span class="tag">Flagship project</span></div>
+      <p class="lead mb-3">Create a pair of entangled particles, send them to Alice and Bob, and measure. No matter how far apart they are, their results are perfectly linked — what Einstein called <i>“spooky action at a distance.”</i></p>
+      <div class="proj-grid">
+        <div>
+          <div class="stage"><canvas id="entCanvas"></canvas></div>
+          <div class="controls">
+            <button class="btn btn-primary btn-sm" id="entCreate">✨ Create entangled pair</button>
+            <button class="btn btn-sm" id="entMeasA">Measure Alice</button>
+            <button class="btn btn-sm" id="entMeasB">Measure Bob</button>
+            <button class="btn btn-sm" id="entRun">⚡ Run 100 pairs</button>
+            <select class="input" id="entType" style="width:auto;padding:8px 12px;font-size:.88rem">
+              <option value="phi">|Φ⁺⟩ — always the SAME</option>
+              <option value="psi">|Ψ⁺⟩ — always OPPOSITE</option>
+              <option value="none">Not entangled (two coins)</option>
+            </select>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><b id="entPairs">0</b><span>Pairs measured</span></div>
+            <div class="stat"><b id="entSame">–</b><span>Results matched</span></div>
+            <div class="stat"><b id="entLast">–</b><span>Last result (A,B)</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3>What's going on?</h3>
+            <p class="mt-1">An <b>H</b> gate puts Alice's qubit in superposition, then a <b>CNOT</b> links Bob's qubit to it. The pair is now in the state</p>
+            <div class="mt-1 mb-1" style="font-family:var(--mono);font-size:1.15rem;color:var(--cyan)">|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</div>
+            <p>Neither particle has a definite value on its own — each result is a 50/50 coin flip. Yet the two coins <b>always agree</b>. Switch to “Not entangled” to see the difference: independent coins only match about half the time.</p>
+            <div class="learn-box"><h4>You'll learn</h4><ul><li>What entanglement really means</li><li>Why it can't be used to send messages faster than light</li><li>How Bell states are built from H + CNOT</li></ul></div>
+            <div class="flex gap-1 mt-2 wrap"><a class="btn btn-sm btn-primary" href="lab.html#t=bell">Build it in the lab →</a><a class="btn btn-sm btn-ghost" href="lesson.html?id=entanglement">Read the lesson</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHSH (Pro) -->
+      <div class="pro-wrap mt-4" id="chshWrap">
+        <div class="card">
+          <div class="proj-title"><h3>🧪 Bell test: beat the classical limit (CHSH game)</h3><span class="tag tag-pro">Pro</span></div>
+          <p>Alice and Bob each measure at an angle. Any classical “hidden-variable” theory caps the CHSH score at <b>S ≤ 2</b>. Quantum entanglement reaches <b>2√2 ≈ 2.83</b> — the experiment that won the 2022 Nobel Prize in Physics.</p>
+          <div class="grid grid-4 mt-2">
+            <label>Alice a = <b id="aV">0°</b><input type="range" id="angA" min="0" max="90" step="7.5" value="0" /></label>
+            <label>Alice a′ = <b id="a2V">45°</b><input type="range" id="angA2" min="0" max="90" step="7.5" value="45" /></label>
+            <label>Bob b = <b id="bV">22.5°</b><input type="range" id="angB" min="0" max="90" step="7.5" value="22.5" /></label>
+            <label>Bob b′ = <b id="b2V">67.5°</b><input type="range" id="angB2" min="0" max="90" step="7.5" value="67.5" /></label>
+          </div>
+          <div class="flex gap-1 mt-2 items-center wrap"><button class="btn btn-primary btn-sm" id="chshRun">Run 4,000 entangled pairs</button><span class="muted" id="chshOut" style="font-size:.9rem"></span></div>
+          <div class="chsh-meter"><div class="fill" id="chshFill" style="width:0"></div>
+            <span class="mark" style="left:50%">Classical limit 2</span><span class="mark" style="left:70.7%">Quantum max 2.83</span></div>
+          <div class="muted" style="font-size:.8rem">Scale 0 → 4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GROVER (Pro) -->
+    <section class="project" id="grover">
+      <div class="proj-title"><h2>🔍 Grover's Search Visualizer</h2><span class="tag tag-pro">Pro</span></div>
+      <p class="lead mb-3">Find a hidden item among 16 in only 3 steps (a classical search needs 8 on average). Watch the amplitude of the right answer grow with each oracle + diffusion round.</p>
+      <div class="pro-wrap" id="groverWrap">
+        <div class="proj-grid">
+          <div>
+            <div class="stage"><canvas id="grCanvas"></canvas></div>
+            <div class="controls">
+              <button class="btn btn-sm" id="grOracle">1️⃣ Oracle (mark)</button>
+              <button class="btn btn-sm" id="grDiff">2️⃣ Diffusion (amplify)</button>
+              <button class="btn btn-primary btn-sm" id="grAuto">⚡ Full iteration</button>
+              <button class="btn btn-ghost btn-sm" id="grReset">Reset</button>
+            </div>
+            <div class="stat-row">
+              <div class="stat"><b id="grIt">0</b><span>Iterations</span></div>
+              <div class="stat"><b id="grP">6.3%</b><span>P(success)</span></div>
+              <div class="stat"><b id="grT">#?</b><span>Hidden item</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>How Grover works</h3>
+            <p class="mt-1"><b>Click any bar</b> to hide the “treasure” there. Start with all 16 items equally likely (6.25% each).</p>
+            <ol style="padding-left:18px;color:var(--text-2);margin-top:8px">
+              <li><b>Oracle</b> flips the sign of the marked item's amplitude (the bar dips below zero).</li>
+              <li><b>Diffusion</b> reflects every amplitude about the average (dashed line). The flipped bar shoots up; the rest shrink.</li>
+            </ol>
+            <p class="mt-1">After ≈ (π/4)·√N = 3 rounds, success is ~96%. Go further and it overshoots — quantum search is periodic!</p>
+            <div class="flex gap-1 mt-2 wrap"><a class="btn btn-sm btn-primary" href="lab.html#t=grover2">2-qubit Grover in the lab →</a><a class="btn btn-sm btn-ghost" href="lesson.html?id=grover">Read the lesson</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TELEPORT (Pro) -->
+    <section class="project" id="teleport">
+      <div class="proj-title"><h2>📡 Quantum Teleportation, step by step</h2><span class="tag tag-pro">Pro</span></div>
+      <p class="lead mb-3">Move an unknown quantum state from Alice to Bob using one shared entangled pair and two classical bits. Watch the three Bloch spheres as the state “jumps” across.</p>
+      <div class="pro-wrap" id="tpWrap">
+        <div class="proj-grid">
+          <div class="stage">
+            <div class="tp-spheres">
+              <div><div class="who">q0 · Alice's message</div><canvas id="tp0"></canvas></div>
+              <div><div class="who">q1 · Alice's half</div><canvas id="tp1"></canvas></div>
+              <div><div class="who">q2 · Bob's half</div><canvas id="tp2"></canvas></div>
+            </div>
+            <div style="padding:0 16px 16px"><div class="dirac" id="tpDirac" style="font-family:var(--mono);font-size:.85rem;background:rgba(0,0,0,.3);padding:10px 14px;border-radius:10px;overflow-x:auto;white-space:nowrap"></div></div>
+          </div>
+          <div class="card">
+            <div class="tp-steps" id="tpSteps"></div>
+            <div class="narr" id="tpNarr"></div>
+            <div class="flex gap-1 mt-2 wrap">
+              <button class="btn btn-sm" id="tpRand">🎲 New random message</button>
+              <button class="btn btn-primary btn-sm" id="tpNext">Next step →</button>
+              <a class="btn btn-sm btn-ghost" href="lab.html#t=teleport">Open in lab</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game.js"></script>
+  <script src="assets/js/quantum.js"></script>
+  <script src="assets/js/bloch.js"></script>
+  <script src="assets/js/projects.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "qubitverse-tests",
+  "private": true,
+  "description": "Automated checks for the QubitVerse site (runs every page in a simulated browser)",
+  "scripts": { "test": "node run-all.js" },
+  "devDependencies": { "jsdom": "^24.1.3" }
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QubitVerse Pro — Unlock the full quantum lab | Pricing</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#05060f" />
+  <meta property="og:title" content="QubitVerse Pro — Unlock the full quantum lab | Pricing" />
+  <meta property="og:description" content="Start free. Upgrade to QubitVerse Pro for $150/month for 5-qubit circuits, noise simulation, every advanced lesson, Pro projects and a certificate." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="description" content="Start free. Upgrade to QubitVerse Pro for $150/month for 5-qubit circuits, noise simulation, every advanced lesson, Pro projects and a certificate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="has-sticky-cta">
+  <div id="nav"></div>
+
+  <main class="container">
+    <!-- Shown when the visitor arrives from a locked feature (pricing.html?from=…) -->
+    <div id="fromBanner" class="from-banner hidden" role="status"></div>
+
+    <!-- ============ HERO ============ -->
+    <section class="pro-hero">
+      <div>
+        <span class="eyebrow">⭐ QubitVerse Pro</span>
+        <h1>Unlock the <span class="grad-text">full quantum lab</span></h1>
+        <p class="lead">Bigger circuits, real-world noise, every advanced lesson and the Pro projects: teleportation, Grover's search and the Bell test. One plan, everything included.</p>
+        <div class="pro-price">
+          <span class="amt">$<span class="pp">150</span></span>
+          <span class="per">/ month<br><small>about $<span id="perDay">5</span> a day · cancel anytime</small></span>
+        </div>
+        <div class="flex gap-1 wrap mt-2">
+          <a href="checkout.html" class="btn btn-primary btn-lg" id="heroCta">Upgrade to Pro →</a>
+          <a href="#unlock" class="btn btn-ghost btn-lg">See what's included</a>
+        </div>
+        <ul class="hero-ticks">
+          <li>⚡ Unlocks instantly</li><li>↩ Cancel anytime from your dashboard</li><li>📈 Your XP, badges &amp; progress carry over</li>
+        </ul>
+      </div>
+
+      <div class="pro-pass" aria-label="What's in Pro">
+        <div class="pp-head"><span>⚛ PRO PASS</span><span class="pp-state" id="passState">MONTHLY</span></div>
+        <ul class="pp-list">
+          <li><b>5</b><span>qubits in the lab<small>Free plan: 2</small></span></li>
+          <li><b id="cntLessons">9</b><span>Advanced &amp; Pro lessons<small>with quizzes &amp; worked examples</small></span></li>
+          <li><b>3</b><span>Pro projects<small>Bell test · Grover · Teleportation</small></span></li>
+          <li><b id="cntTpl">5</b><span>multi-qubit lab examples<small>GHZ, W, QFT, teleport…</small></span></li>
+          <li><b>∞</b><span>saved circuits<small>Free plan: 5</small></span></li>
+          <li><b>🎓</b><span>Certificate<small>when you finish the path</small></span></li>
+        </ul>
+        <div class="pp-foot">Same login · all devices you sign in on · no hardware needed</div>
+      </div>
+    </section>
+
+    <!-- ============ PLANS ============ -->
+    <section class="section-sm" id="plans-sec">
+      <div class="center mb-3">
+        <h2 class="sec-h2">Choose your plan</h2>
+        <p class="muted">Start free, upgrade when you want more. No credit card needed for the free plan.</p>
+      </div>
+      <div class="grid grid-3" style="align-items:stretch" id="plans">
+        <div class="card price-card" data-plan="free">
+          <span class="tag tag-basic" style="align-self:flex-start">Free</span>
+          <h3 class="mt-2">Explorer</h3>
+          <div class="price">$0<small> / forever</small></div>
+          <p class="muted">For getting started and curious minds.</p>
+          <ul class="feature-list">
+            <li>Virtual lab up to <b>2 qubits</b></li>
+            <li>All single-qubit &amp; CNOT gates</li>
+            <li>Live Bloch spheres &amp; explanations</li>
+            <li>Basic + Intermediate lessons</li>
+            <li>All articles, tutorials &amp; the Start Here guide</li>
+            <li>XP, ranks, badges &amp; daily challenge</li>
+            <li>Save up to 5 circuits</li>
+            <li class="no">3–5 qubit circuits</li>
+            <li class="no">Noise simulation</li>
+            <li class="no">Advanced &amp; Pro lessons</li>
+          </ul>
+          <a href="signin.html?mode=signup" class="btn btn-ghost btn-block" id="freeBtn">Start for free</a>
+        </div>
+
+        <div class="card price-card featured" data-plan="pro">
+          <span class="ribbon">⭐ MOST POPULAR</span>
+          <span class="tag tag-pro" style="align-self:flex-start">Pro</span>
+          <h3 class="mt-2">Quantum Pro</h3>
+          <div class="price">$<span class="pp">150</span><small> / month</small></div>
+          <p class="muted">Everything you need to master quantum computing.</p>
+          <ul class="feature-list">
+            <li>Everything in Explorer</li>
+            <li>Virtual lab up to <b>5 qubits</b> + every example</li>
+            <li><b>Noise simulation</b> (gate &amp; readout errors)</li>
+            <li>All <b>Advanced + Pro</b> lessons &amp; quizzes</li>
+            <li>Pro projects: <b>Bell test, Grover, Teleportation</b></li>
+            <li>Unlimited saved circuits</li>
+            <li>Certificate of completion</li>
+            <li>Priority email support</li>
+          </ul>
+          <a href="checkout.html" class="btn btn-primary btn-block btn-lg" id="proBtn">Upgrade to Pro</a>
+          <p class="muted center mt-1" style="font-size:.8rem">Billed monthly · cancel anytime</p>
+        </div>
+
+        <div class="card price-card" data-plan="institution">
+          <span class="tag tag-advanced" style="align-self:flex-start">Teams</span>
+          <h3 class="mt-2">Institution</h3>
+          <div class="price" style="font-size:2.4rem">Custom</div>
+          <p class="muted">For colleges, universities, schools and training centres.</p>
+          <ul class="feature-list">
+            <li>Everything in Pro, for every seat</li>
+            <li>Volume pricing for classes &amp; departments</li>
+            <li>Instructor dashboard &amp; progress reports</li>
+            <li>Assignments via shareable circuits</li>
+            <li>Live onboarding &amp; teacher training</li>
+            <li>Single sign-on (SSO) &amp; invoicing</li>
+            <li>Dedicated success manager</li>
+          </ul>
+          <a href="facility.html#contact" class="btn btn-ghost btn-block">Contact sales</a>
+        </div>
+      </div>
+      <div class="trust mt-3">
+        <span>🔒 Secure checkout</span><span>↩ Cancel anytime</span><span>🎓 Built for students &amp; educators</span><span>🌍 Works in any browser</span>
+      </div>
+    </section>
+
+    <!-- ============ WHAT YOU UNLOCK ============ -->
+    <section class="section-sm" id="unlock">
+      <div class="center mb-3">
+        <h2 class="sec-h2">Everything Pro unlocks</h2>
+        <p class="muted">Real content, available the moment you upgrade. Tap anything to preview it.</p>
+      </div>
+      <div class="grid grid-3 unlock-grid">
+        <div class="card unlock-col">
+          <div class="uc-head"><span class="icon-badge">🎓</span><div><h3>Advanced &amp; Pro lessons</h3><p class="small muted">Algorithms, protocols and real hardware</p></div></div>
+          <ul class="unlock-list" id="ulLessons"></ul>
+        </div>
+        <div class="card unlock-col">
+          <div class="uc-head"><span class="icon-badge">🧪</span><div><h3>The 5-qubit lab</h3><p class="small muted">Multi-qubit examples, ready to run</p></div></div>
+          <ul class="unlock-list" id="ulTemplates"></ul>
+          <div class="uc-extra"><b>🌫 Noise simulation</b><p class="small">Add gate and readout errors and watch a perfect result get messy, just like real hardware.</p></div>
+        </div>
+        <div class="card unlock-col">
+          <div class="uc-head"><span class="icon-badge">🚀</span><div><h3>Pro projects</h3><p class="small muted">Animated, interactive experiments</p></div></div>
+          <ul class="unlock-list">
+            <li><a href="projects.html#entanglement"><span>🔔</span>Bell test (CHSH): beat the classical limit</a></li>
+            <li><a href="projects.html#grover"><span>🔍</span>Grover's search visualizer</a></li>
+            <li><a href="projects.html#teleport"><span>📡</span>Quantum teleportation, step by step</a></li>
+          </ul>
+          <div class="uc-extra"><b>🎓 Certificate</b><p class="small">Finish the full Basic → Pro path and download your QubitVerse certificate from the dashboard.</p></div>
+          <div class="uc-extra"><b>💾 Unlimited saves</b><p class="small">Keep every circuit you build and share any of them with a link.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section-sm">
+      <h2 class="sec-h2 center mb-3">Upgrading takes about a minute</h2>
+      <ol class="steps4 s3">
+        <li><span class="n">1</span><h4>Create a free account</h4><p>Or sign in. Your XP, badges and saved circuits stay attached to it.</p></li>
+        <li><span class="n">2</span><h4>Pay $<span class="pp">150</span> securely</h4><p>Monthly subscription. You'll see the total and next billing date before you pay.</p></li>
+        <li><span class="n">3</span><h4>Everything unlocks instantly</h4><p>Lessons, projects, 5 qubits and noise open right away. Cancel anytime from your dashboard.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ WHO ============ -->
+    <section class="section-sm">
+      <div class="grid grid-4">
+        <div class="card who"><div class="icon-badge">🎓</div><h3>Students</h3><p>Ace your quantum course with hands-on practice and instant feedback.</p></div>
+        <div class="card who"><div class="icon-badge">🏫</div><h3>Colleges</h3><p>Give every student a lab seat, with no hardware needed.</p></div>
+        <div class="card who"><div class="icon-badge">🏛</div><h3>Institutions</h3><p>Train teams and researchers with progress reporting.</p></div>
+        <div class="card who"><div class="icon-badge">🔭</div><h3>Enthusiasts</h3><p>Learn at your own pace, from curiosity to real algorithms.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="section-sm">
+      <h2 class="sec-h2 center mb-3">Compare plans</h2>
+      <div class="card" style="padding:8px;overflow-x:auto">
+        <table class="table compare">
+          <thead><tr><th>Feature</th><th>Explorer</th><th>Pro</th><th>Institution</th></tr></thead>
+          <tbody>
+            <tr><td>Max qubits in lab</td><td>2</td><td>5</td><td>5</td></tr>
+            <tr><td>Drag-and-drop circuit editor</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Bloch spheres, state vector, explanations</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Step-by-step playback</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Articles, tutorials &amp; Start Here guide</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>XP, ranks, badges &amp; daily challenge</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Noise simulation</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Basic &amp; Intermediate lessons</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Advanced &amp; Pro lessons</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Pro projects (Bell test, Grover, Teleportation)</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Saved circuits</td><td>5</td><td>Unlimited</td><td>Unlimited</td></tr>
+            <tr><td>Qiskit code export</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Certificate</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Instructor dashboard &amp; reports</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>SSO &amp; invoicing</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section-sm faq" style="max-width:820px;margin:0 auto">
+      <h2 class="sec-h2 center mb-3">Frequently asked questions</h2>
+      <details><summary>What happens right after I pay?</summary><p>Pro unlocks immediately on your account. You'll land on a welcome page with your receipt and direct links to everything that just opened up.</p></details>
+      <details><summary>Do I need to know physics or advanced math?</summary><p>No. The Basic track and the Start Here guide need no math at all. We introduce the small amount of linear algebra you need, step by step, with worked examples.</p></details>
+      <details><summary>Is this a real quantum computer?</summary><p>QubitVerse is a high-precision simulator that runs the same math as a perfect quantum computer, right in your browser. Pro users can add realistic noise, and every circuit can be exported to Qiskit to run on real IBM hardware.</p></details>
+      <details><summary>Can I cancel anytime?</summary><p>Yes. Your subscription is month-to-month. Cancel from your dashboard and you keep Pro until the end of the billing period.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Yes. If Pro isn't right for you, email us within 7 days of your first payment for a full refund. See the <a href="legal.html#refunds">refund policy</a> for details.</p></details>
+      <details><summary>Will my progress be saved if I upgrade?</summary><p>Yes. Your XP, rank, completed lessons, badges and saved circuits all carry over.</p></details>
+      <details><summary>Do you offer discounts for classes?</summary><p>Yes. The Institution plan has volume pricing per seat. <a href="facility.html#contact">Contact us</a> with your class size for a quote.</p></details>
+      <details><summary>What payment methods do you accept?</summary><p>All major credit and debit cards. Institutions can also pay by invoice.</p></details>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="section-sm center">
+      <div class="card cta-card" style="padding:44px">
+        <h2 class="sec-h2">Ready to build your first entangled qubits?</h2>
+        <p class="lead mt-1" style="margin-left:auto;margin-right:auto">Try everything free, then go Pro when you want the full lab.</p>
+        <div class="flex gap-2 mt-3" style="justify-content:center;flex-wrap:wrap">
+          <a href="checkout.html" class="btn btn-primary btn-lg pro-cta">Go Pro — $<span class="pp">150</span>/mo</a>
+          <a href="lab.html" class="btn btn-ghost btn-lg">Open the free lab</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile sticky upgrade bar -->
+  <div class="sticky-cta" id="stickyCta">
+    <span><b>Quantum Pro</b> · $<span class="pp">150</span>/mo</span>
+    <a href="checkout.html" class="btn btn-primary btn-sm pro-cta">Upgrade →</a>
+  </div>
+
+  <div id="footer"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game.js"></script>
+  <script src="assets/js/lessons-data.js"></script>
+  <script src="assets/js/quantum.js"></script>
+  <script src="assets/js/pricing.js"></script>
+</body>
+</html>

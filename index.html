@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QubitVerse — The Friendliest Virtual Quantum Lab</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#05060f" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="description" content="Build quantum circuits by drag-and-drop, watch qubits move on live Bloch spheres, explore entanglement projects and learn quantum computing from basic to pro." />
+  <meta property="og:title" content="QubitVerse — Virtual Quantum Lab" />
+  <meta property="og:description" content="Drag-and-drop quantum circuits, live Bloch spheres, entanglement projects and a basic-to-pro learning path." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .chip-a { top: 8%; left: -4%; }
+    .chip-b { bottom: 14%; right: -6%; animation-delay: -2s; }
+    .chip-c { top: 46%; left: -8%; animation-delay: -3.5s; }
+    @media (max-width: 960px) { .chip-a { left: 0; } .chip-b { right: 0; } .chip-c { left: 0; } }
+    .try-box { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: center; }
+    @media (max-width: 860px) { .try-box { grid-template-columns: 1fr; } }
+    #tryBloch { width: 100%; aspect-ratio: 1; max-width: 300px; margin: 0 auto; display: block; }
+    .gate-btn { width: 54px; height: 54px; border-radius: 12px; font-family: var(--mono); font-weight: 700; font-size: 1.1rem; border: 1px solid var(--border-strong); background: rgba(124,92,255,.15); color: var(--text); cursor: pointer; transition: transform .15s, background .15s; }
+    .gate-btn:hover { transform: translateY(-2px); background: rgba(124,92,255,.3); }
+    .gate-btn.m { background: rgba(244,114,182,.15); }
+    .prob-row { display: grid; grid-template-columns: 34px 1fr 52px; gap: 10px; align-items: center; margin-top: 10px; font-family: var(--mono); font-size: .9rem; }
+    .prob-row .bar { height: 14px; border-radius: 0 4px 4px 0; background: var(--grad); transition: width .45s ease; }
+    .prob-track { background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden; }
+    .ket { font-family: var(--mono); font-size: 1.15rem; color: var(--cyan); margin-top: 12px; min-height: 1.6em; }
+    .proj-card { overflow: hidden; padding: 0; }
+    .proj-card .thumb { height: 150px; display: grid; place-items: center; font-size: 3.4rem; background: radial-gradient(circle at 50% 60%, rgba(124,92,255,.35), transparent 70%); border-bottom: 1px solid var(--border); }
+    .proj-card .body { padding: 22px; }
+    .path-step { display: flex; gap: 16px; align-items: flex-start; }
+    .path-step .lv { font-size: 1.8rem; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); flex-shrink: 0; }
+    .aud .icon-badge { background: rgba(34,211,238,.12); border-color: rgba(34,211,238,.3); }
+    .cta-band { text-align: center; padding: 60px 30px; border-radius: 28px; background: radial-gradient(700px 300px at 50% 0%, rgba(124,92,255,.35), transparent), var(--surface); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div id="nav"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">⚛ Virtual Quantum Lab</span>
+        <h1>Quantum computing, <span class="grad-text">made playful.</span></h1>
+        <p class="lead">Drag gates onto wires, watch qubits spin on live Bloch spheres, entangle particles, and learn the whole field — from your very first qubit to Shor's algorithm. No installs, no physics degree.</p>
+        <div class="hero-cta">
+          <a href="lab.html" class="btn btn-primary btn-lg">🧪 Open the free lab</a>
+          <a href="guide.html" class="btn btn-ghost btn-lg">🚀 New? Start here</a>
+        </div>
+        <button type="button" class="intro-replay" onclick="QLIntro.start()">👁 Replay the "observe" intro</button>
+        <div class="hero-stats">
+          <div><strong>17</strong><span>ready-to-run lab examples</span></div>
+          <div><strong>19</strong><span>lessons, basic → pro</span></div>
+          <div><strong>15</strong><span>free articles &amp; tutorials</span></div>
+          <div><strong>10</strong><span>ranks to climb</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <canvas id="heroBloch"></canvas>
+        <div class="floating-chip chip-a">State <b id="heroKet">|0⟩</b></div>
+        <div class="floating-chip chip-b">P(0) <b id="heroP">100%</b></div>
+        <div class="floating-chip chip-c">Gate <b id="heroGate">—</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="logos">UNIVERSITIES · COLLEGES · SCHOOLS · BOOTCAMPS · RESEARCH LABS · SELF-LEARNERS</div></div>
+
+  <!-- TRY IT -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Try it right now</span>
+        <h2>Your first qubit, in 5 seconds</h2>
+        <p class="lead">Tap a gate and watch the qubit's arrow rotate on the Bloch sphere. Then measure it.</p>
+      </div>
+      <div class="card try-box reveal">
+        <canvas id="tryBloch"></canvas>
+        <div>
+          <div class="flex gap-1 wrap">
+            <button class="gate-btn" data-g="H" title="Hadamard: create superposition">H</button>
+            <button class="gate-btn" data-g="X" title="NOT: flip 0 and 1">X</button>
+            <button class="gate-btn" data-g="Y" title="Y rotation">Y</button>
+            <button class="gate-btn" data-g="Z" title="Phase flip">Z</button>
+            <button class="gate-btn" data-g="S" title="90° phase">S</button>
+            <button class="gate-btn" data-g="T" title="45° phase">T</button>
+            <button class="gate-btn m" data-g="M" title="Measure">M</button>
+            <button class="btn btn-ghost btn-sm" id="tryReset" style="height:54px">↺ Reset</button>
+          </div>
+          <div class="ket" id="tryKet">|ψ⟩ = |0⟩</div>
+          <div class="prob-row"><span>|0⟩</span><div class="prob-track"><div class="bar" id="p0" style="width:100%"></div></div><span id="p0v">100%</span></div>
+          <div class="prob-row"><span>|1⟩</span><div class="prob-track"><div class="bar" id="p1" style="width:0%"></div></div><span id="p1v">0%</span></div>
+          <p class="text-2 mt-2" id="tryExplain" style="min-height:3em">The qubit starts in |0⟩ — the north pole. Try <b>H</b> to create a superposition.</p>
+          <a href="lab.html" class="btn btn-primary mt-1">Build full circuits in the lab →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Why QubitVerse</span>
+        <h2>Powerful enough for class. <span class="grad-text">Simple enough for anyone.</span></h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card card-hover reveal"><div class="icon-badge">🖱</div><h3>Drag-and-drop circuits</h3><p>Drop gates on wires, or tap-to-place on mobile. Undo, redo, step-through playback and a one-click share link.</p></div>
+        <div class="card card-hover reveal"><div class="icon-badge">🌐</div><h3>Live Bloch spheres</h3><p>See every qubit's state as a 3D arrow. Entangled qubits shrink inside the sphere and get a 🔗 badge.</p></div>
+        <div class="card card-hover reveal"><div class="icon-badge">💬</div><h3>Plain-English explanations</h3><p>Every gate explains what it just did to the state — like a tutor looking over your shoulder.</p></div>
+        <div class="card card-hover reveal"><div class="icon-badge">📊</div><h3>Probabilities &amp; shots</h3><p>Switch between exact probabilities and simulated experiments with 1,024 shots — plus realistic noise on Pro.</p></div>
+        <div class="card card-hover reveal"><div class="icon-badge">🎯</div><h3>Missions &amp; XP</h3><p>Guided challenges, quizzes, streaks and badges keep learners motivated from day one.</p></div>
+        <div class="card card-hover reveal"><div class="icon-badge">🐍</div><h3>Export to Qiskit</h3><p>Turn any circuit into Python code and run it on real IBM quantum hardware.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS QUANTUM COMPUTING (plain words) -->
+  <section class="section" style="padding-top:20px" id="what">
+    <div class="container">
+      <div class="section-head center"><span class="eyebrow">Start here: no maths</span><h2>What is quantum computing? <span class="grad-text">In 60 seconds.</span></h2></div>
+      <div class="grid grid-3">
+        <div class="card reveal"><div class="icon-badge">💡</div><h3>Normal computers use bits</h3><p>A <b>bit</b> is a light switch: <b>off (0)</b> or <b>on (1)</b>. Everything your phone does, from photos to games, is billions of these switches flipping, one definite value at a time.</p></div>
+        <div class="card reveal"><div class="icon-badge">⚛</div><h3>Quantum computers use qubits</h3><p>A <b>qubit</b> is like a <b>spinning coin</b>: while it spins it's a mix of 0 <i>and</i> 1. The moment you look, it lands on one. (That's exactly what you did on the welcome screen.)</p></div>
+        <div class="card reveal"><div class="icon-badge">🌍</div><h3>Why does that matter?</h3><p>Some problems have more possibilities than any computer could check one by one: <b>new medicines and batteries</b>, <b>the best route among millions</b>, <b>making and breaking codes</b>. Qubits work through possibilities together and make the right answer stand out.</p></div>
+      </div>
+      <h3 class="center mt-4 mb-2">What can a qubit do that a bit can't? Three superpowers:</h3>
+      <div class="grid grid-3 powers">
+        <a href="projects.html#coin" class="card card-hover reveal"><div class="pw-e">🪙</div><h3>Superposition</h3><p>Be 0 and 1 at the same time, like a coin still spinning in the air.</p><span class="pw-go">Try it: Quantum Coin →</span></a>
+        <a href="projects.html#entanglement" class="card card-hover reveal"><div class="pw-e">🔗</div><h3>Entanglement</h3><p>Two qubits share one fate, like magic dice that always land the same, even miles apart.</p><span class="pw-go">Try it: Entanglement →</span></a>
+        <a href="projects.html#interference" class="card card-hover reveal"><div class="pw-e">🌊</div><h3>Interference</h3><p>Wrong answers cancel out and right ones grow louder, like noise-cancelling headphones.</p><span class="pw-go">Try it: Interferometer →</span></a>
+      </div>
+      <p class="center muted mt-3 small">Honest note: a quantum computer is <b>not</b> a faster laptop. It's a special tool for special problems, which is exactly why people who understand it are in demand.</p>
+    </div>
+  </section>
+
+  <!-- YOUR JOURNEY: what you do and what you get at each step -->
+  <section class="section" style="padding-top:20px" id="journey">
+    <div class="container">
+      <div class="section-head center"><span class="eyebrow">How it works</span><h2>Your journey, and what you get at each step</h2></div>
+      <ol class="journey">
+        <li class="reveal"><span class="jn">1</span><h3>👁 Observe</h3><p>The welcome screen and the 10-minute <a href="guide.html">Start Here guide</a>.</p><p class="jget"><b>You get:</b> the big idea, with no maths.</p></li>
+        <li class="reveal"><span class="jn">2</span><h3>📘 Learn</h3><p><a href="learn.html">Lessons</a> from Basic to Pro, each with a quiz.</p><p class="jget"><b>You get:</b> real understanding, plus XP, ranks and badges.</p></li>
+        <li class="reveal"><span class="jn">3</span><h3>🧪 Build</h3><p>In the <a href="lab.html">lab</a>, tap gates onto wires and press Run.</p><p class="jget"><b>You get:</b> your own working circuits, exportable as Qiskit code for IBM's real quantum computers.</p></li>
+        <li class="reveal"><span class="jn">4</span><h3>🔬 Experiment</h3><p><a href="projects.html#roadmap">7 projects</a>, from the quantum coin to teleportation.</p><p class="jget"><b>You get:</b> the famous experiments, done with your own hands.</p></li>
+        <li class="reveal"><span class="jn">5</span><h3>🎓 Prove it</h3><p>Finish the path and download your certificate.</p><p class="jget"><b>You get:</b> proof for your CV, college or employer.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head flex between items-center wrap gap-2">
+        <div><span class="eyebrow">Interactive projects</span><h2>Watch quantum effects come alive</h2></div>
+        <a href="projects.html" class="btn btn-ghost">All projects →</a>
+      </div>
+      <div class="grid grid-3">
+        <a href="projects.html#entanglement" class="card card-hover proj-card reveal"><div class="thumb">🔗</div><div class="body"><span class="tag tag-intermediate">Free</span><h3 class="mt-1">Quantum Entanglement</h3><p>Create entangled pairs, measure them light-years apart, and run a Bell test.</p></div></a>
+        <a href="projects.html#bloch" class="card card-hover proj-card reveal"><div class="thumb">🌐</div><div class="body"><span class="tag tag-basic">Free</span><h3 class="mt-1">Bloch Sphere Explorer</h3><p>Position a qubit anywhere on the sphere and see the amplitudes and probabilities change.</p></div></a>
+        <a href="projects.html#teleport" class="card card-hover proj-card reveal"><div class="thumb">📡</div><div class="body"><span class="tag tag-pro">Pro</span><h3 class="mt-1">Quantum Teleportation</h3><p>Step through the full protocol with three live Bloch spheres.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVERYDAY EXPLAINERS -->
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head flex between items-center wrap gap-2">
+        <div><span class="eyebrow">Explained with everyday things</span><h2>Big ideas, simple pictures</h2>
+          <p class="muted mt-1">Full articles with a hands-on demo in each, free for everyone.</p></div>
+        <a href="learn.html?type=article#blog" class="btn btn-ghost">All articles →</a>
+      </div>
+      <div class="grid grid-4">
+        <a href="lesson.html?id=schrodingers-cat" class="card card-hover feature-story reveal"><div class="fs-emoji">🐱</div><h3>Schrödinger's cat</h3><p class="small">Open the box yourself and see what "alive and dead at once" really means.</p><span class="fs-foot">Interactive box →</span></a>
+        <a href="lesson.html?id=everyday-analogies" class="card card-hover feature-story reveal"><div class="fs-emoji">🥛</div><h3>Milk in coffee</h3><p class="small">Why qubits lose their magic: decoherence, explained with a cup of coffee you can stir.</p><span class="fs-foot">Stir it →</span></a>
+        <a href="lesson.html?id=double-slit" class="card card-hover feature-story reveal"><div class="fs-emoji">🌊</div><h3>The double slit</h3><p class="small">Fire particles one at a time and watch wave stripes appear, until you peek.</p><span class="fs-foot">Fire particles →</span></a>
+        <a href="guide.html#gates" class="card card-hover feature-story reveal"><div class="fs-emoji">🎛️</div><h3>H, X, S gates &amp; the W state</h3><p class="small">What each gate does, in one sentence and one picture, plus the famous Bell, GHZ and W states.</p><span class="fs-foot">Start here →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING PATH -->
+  <section class="section" style="padding-top:20px">
+    <div class="container grid grid-2" style="gap:50px;align-items:center">
+      <div>
+        <span class="eyebrow">Tracked learning path</span>
+        <h2 class="mt-2">From “what's a qubit?” to Shor's algorithm</h2>
+        <p class="lead mt-2">Four levels and 19 lessons with quizzes, plus 3 hands-on tutorials and 12 full articles. Your XP, streak and badges are tracked as you go, and Pro learners earn a certificate.</p>
+        <a href="learn.html" class="btn btn-primary mt-3">Start learning free →</a>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="card path-step reveal" style="padding:18px"><div class="lv">🌱</div><div><b>Basic</b><p style="font-size:.9rem">Qubits, superposition, measurement, the Bloch sphere</p></div></div>
+        <div class="card path-step reveal" style="padding:18px"><div class="lv">⚙️</div><div><b>Intermediate</b><p style="font-size:.9rem">Gates, multi-qubit systems, entanglement, interference</p></div></div>
+        <div class="card path-step reveal" style="padding:18px"><div class="lv">🚀</div><div><b>Advanced</b> <span class="tag tag-pro">Pro</span><p style="font-size:.9rem">Teleportation, superdense coding, Deutsch–Jozsa, Grover</p></div></div>
+        <div class="card path-step reveal" style="padding:18px"><div class="lv">🏆</div><div><b>Pro</b> <span class="tag tag-pro">Pro</span><p style="font-size:.9rem">QFT, Shor, Bell's theorem, noise &amp; error correction, real hardware</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMIFICATION -->
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head center"><span class="eyebrow">Learning that feels like a game</span><h2>Earn XP. Level up. Collect badges.</h2>
+        <p class="muted mt-1">Every lesson, mission and daily question moves you up the ranks, from 🔭 Observer to ⚛️ Quantum Master.</p></div>
+      <div class="grid grid-4">
+        <div class="card reveal game-tease"><div class="icon-badge">⭐</div><h3>10 ranks</h3><p>Climb from Qubit Cadet to Quantum Master. Each rank has its own level-up celebration.</p></div>
+        <div class="card reveal game-tease"><div class="icon-badge">📅</div><h3>Daily challenge</h3><p>One quick question a day keeps your 🔥 streak alive and earns up to +30 XP.</p></div>
+        <div class="card reveal game-tease"><div class="icon-badge">🎯</div><h3>Lab missions</h3><p>Build circuits to solve challenges like "Entangle!" and "Share the one". Checked automatically.</p></div>
+        <div class="card reveal game-tease"><div class="icon-badge">🏅</div><h3>20 badges</h3><p>From Cat Whisperer to Wave Watcher. Unlock them by learning, reading and experimenting.</p></div>
+      </div>
+      <div class="center mt-3"><a href="learn.html" class="btn btn-primary">See your rank →</a></div>
+    </div>
+  </section>
+
+  <!-- AUDIENCES -->
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head center"><span class="eyebrow">Built for everyone</span><h2>One lab, four kinds of learners</h2></div>
+      <div class="grid grid-4">
+        <div class="card aud reveal"><div class="icon-badge">🎓</div><h3>Students</h3><p>Practise for your quantum course with instant feedback and exam-style quizzes.</p><a href="signin.html?mode=signup" class="mt-2" style="display:inline-block">Start free →</a></div>
+        <div class="card aud reveal"><div class="icon-badge">🏫</div><h3>Colleges</h3><p>Run lab sessions without buying hardware. Share assignments with a link.</p><a href="facility.html" class="mt-2" style="display:inline-block">Lab facility →</a></div>
+        <div class="card aud reveal"><div class="icon-badge">🏛</div><h3>Institutions</h3><p>Volume seats, onboarding and progress reports for teams and departments.</p><a href="facility.html#contact" class="mt-2" style="display:inline-block">Book a demo →</a></div>
+        <div class="card aud reveal"><div class="icon-badge">🔭</div><h3>Enthusiasts</h3><p>Satisfy your curiosity at your own pace, with beautiful visuals and no prerequisites.</p><a href="projects.html" class="mt-2" style="display:inline-block">Explore projects →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING TEASER -->
+  <section class="section" style="padding-top:20px">
+    <div class="container grid grid-2" style="gap:22px">
+      <div class="card price-card">
+        <span class="tag tag-basic" style="align-self:flex-start">Free</span>
+        <div class="price">$0</div>
+        <p class="muted">2-qubit lab, Basic &amp; Intermediate lessons, 4 projects, progress tracking.</p>
+        <a href="signin.html?mode=signup" class="btn btn-ghost mt-3">Create free account</a>
+      </div>
+      <div class="card price-card featured">
+        <span class="ribbon">⭐ MOST POPULAR</span>
+        <span class="tag tag-pro" style="align-self:flex-start">Pro</span>
+        <div class="price">$<span class="pp">150</span><small> / month</small></div>
+        <p class="muted">5-qubit lab, noise simulation, every lesson, all Pro projects and a certificate.</p>
+        <div class="flex gap-1 mt-3 wrap"><a href="checkout.html" class="btn btn-primary">Go Pro</a><a href="pricing.html" class="btn btn-ghost">Compare plans</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Ready to entangle your first qubits?</h2>
+        <p class="lead mt-2" style="margin-left:auto;margin-right:auto">The lab is free and ready in your browser right now.</p>
+        <div class="hero-cta mt-3" style="justify-content:center">
+          <a href="lab.html" class="btn btn-primary btn-lg">Launch the lab</a>
+          <a href="learn.html" class="btn btn-ghost btn-lg">Start lesson 1</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game.js"></script>
+  <script src="assets/js/intro.js"></script>
+  <script src="assets/js/quantum.js"></script>
+  <script src="assets/js/bloch.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".pp").forEach((e) => (e.textContent = QL.config.proPrice));
+    const $ = (id) => document.getElementById(id);
+    const pct = (v) => Math.round(v * 100) + "%";
+
+    // ---- Hero: a qubit cycling through a little gate sequence ----
+    const hero = new BlochSphere($("heroBloch"), { autoSpin: 0.003, trail: true, yaw: 0.6, pitch: 0.35 });
+    const seq = ["H", "S", "S", "H", "X", "H", "T", "T", "H", "Z", "X"];
+    let hs = QSim.zeroState(1), hi = 0;
+    function heroStep() {
+      const g = seq[hi++ % seq.length];
+      QSim.applyGate(hs, { type: g, q: 0 });
+      const b = QSim.bloch(hs, 0);
+      hero.set(b.x, b.y, b.z);
+      $("heroGate").textContent = g;
+      $("heroKet").textContent = QSim.dirac(hs);
+      $("heroP").textContent = pct(1 - b.p1);
+    }
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(heroStep, 1800);
+
+    // ---- Try-it widget ----
+    const tb = new BlochSphere($("tryBloch"), { trail: true });
+    let st = QSim.zeroState(1);
+    const tips = {
+      H: "H rotated the qubit onto the equator: an equal superposition. Measuring now is a fair coin flip.",
+      X: "X flipped the qubit, like a classical NOT: 180° around the X axis.",
+      Y: "Y rotated 180° around the Y axis, flipping both the bit and the phase.",
+      Z: "Z flipped the phase: 180° around Z. Probabilities don't change, but interference will!",
+      S: "S rotated 90° around Z, a quarter turn of phase.",
+      T: "T rotated 45° around Z, the finest phase step in the universal gate set.",
+    };
+    function show(msg) {
+      const b = QSim.bloch(st, 0);
+      tb.set(b.x, b.y, b.z);
+      const p1 = b.p1, p0 = 1 - p1;
+      $("p0").style.width = pct(p0); $("p1").style.width = pct(p1);
+      $("p0v").textContent = pct(p0); $("p1v").textContent = pct(p1);
+      $("tryKet").innerHTML = "|ψ⟩ = " + QSim.dirac(st);
+      if (msg) $("tryExplain").innerHTML = msg;
+    }
+    document.querySelectorAll(".gate-btn").forEach((btn) => btn.addEventListener("click", () => {
+      const g = btn.dataset.g;
+      if (g === "M") {
+        const r = QSim.measureQubit(st, 0);
+        show(`📏 Measured <b>${r}</b>! The superposition collapsed. The qubit is now exactly |${r}⟩. Measure again and you'll get ${r} every time.`);
+      } else {
+        QSim.applyGate(st, { type: g, q: 0 });
+        show(tips[g]);
+      }
+    }));
+    $("tryReset").onclick = () => { st = QSim.zeroState(1); tb.trail = []; show("Back to |0⟩. Try <b>H</b>, then <b>Z</b>, then <b>H</b> again. Where does it end up?"); };
+    show();
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 404s can be served from any depth: point relative links at the site root (project sub-path on github.io) -->
+  <script>document.write('<base href="' + (location.hostname.endsWith("github.io") ? "/" + location.pathname.split("/")[1] + "/" : "/") + '">');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — QubitVerse</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#05060f" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="nav"></div>
+
+  <main class="container center" style="padding:90px 0 110px">
+    <div style="font-size:4rem">🐱📦</div>
+    <span class="eyebrow mt-2">Error 404</span>
+    <h1 class="mt-1">This page is in superposition</h1>
+    <p class="lead" style="margin:10px auto 0;max-width:560px">It both exists and doesn't, and when you looked it collapsed to “doesn't”. Let's get you somewhere real.</p>
+    <div class="hero-cta mt-3" style="justify-content:center">
+      <a href="index.html" class="btn btn-primary btn-lg">🏠 Home</a>
+      <a href="lab.html" class="btn btn-ghost btn-lg">🧪 Open the lab</a>
+      <a href="learn.html" class="btn btn-ghost btn-lg">📘 Lessons</a>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game.js"></script>
+</body>
+</html>

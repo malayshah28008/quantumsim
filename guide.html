@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Here — Quantum Gates, States &amp; Your First Example | QubitVerse</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#05060f" />
+  <meta property="og:title" content="Start Here — Quantum Gates, States &amp; Your First Example | QubitVerse" />
+  <meta property="og:description" content="A 10-minute beginner&#x27;s guide: what the H, X, S gates and the W state are, the six qubit states, and how to run your first quantum example step by step." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="description" content="A 10-minute beginner's guide: what the H, X, S gates and the W state are, the six qubit states, and how to run your first quantum example step by step." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="nav"></div>
+
+  <header class="page-head container">
+    <span class="eyebrow">🧭 Start here · 10 minutes</span>
+    <h1>Quantum computing, <span class="grad-text">the simple version</span></h1>
+    <p class="lead">What the H, X and S gates do, what a W state is, and how to run your first example, all with interactive demos. No maths needed.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#quick">Quick answers</a><a href="#run">Run an example</a><a href="#playground">Gate playground</a>
+      <a href="#gates">All gates</a><a href="#states">States</a><a href="#notation">Cheat sheet</a><a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main class="container guide">
+    <!-- Quick answers -->
+    <section id="quick" class="section-sm">
+      <h2 class="g-h2">Quick answers</h2>
+      <p class="muted mb-3">The four letters people ask about most. Three are <b>gates</b> (actions on qubits) and one is a <b>state</b> (a pattern of qubits).</p>
+      <div class="grid grid-4">
+        <a class="card qa" href="#gate-H"><span class="gbtn g-H static">H</span><h3>H: Hadamard gate</h3><p>Puts a qubit into a 50/50 <b>superposition</b>. Like setting a coin spinning.</p><span class="qa-more">How H works ↓</span></a>
+        <a class="card qa" href="#gate-X"><span class="gbtn g-X static">X</span><h3>X: NOT gate</h3><p><b>Flips</b> the qubit: 0 → 1 and 1 → 0. Like a light switch.</p><span class="qa-more">How X works ↓</span></a>
+        <a class="card qa" href="#gate-S"><span class="gbtn g-S static">S</span><h3>S: phase gate</h3><p>Gives the qubit a <b>quarter-turn of phase</b> (90°). The odds stay the same, but it changes how paths interfere.</p><span class="qa-more">How S works ↓</span></a>
+        <a class="card qa" href="#states"><span class="gbtn g-W static">W</span><h3>W: W state</h3><p>Three qubits that <b>share a single 1</b>: 100, 010 or 001, each ⅓. Very robust entanglement.</p><span class="qa-more">See the W state ↓</span></a>
+      </div>
+    </section>
+
+    <!-- Run an example -->
+    <section id="run" class="section-sm">
+      <h2 class="g-h2">Run your first example in 4 clicks</h2>
+      <p class="muted mb-3">We'll run the most famous quantum example, the <b>Bell pair</b>: two qubits that always give the same answer.</p>
+      <ol class="steps4">
+        <li><span class="n">1</span><h4>Open the lab</h4><p>Click <b>Virtual Lab</b> in the top menu, or use the button below.</p><span class="mock">🧪 Virtual Lab</span></li>
+        <li><span class="n">2</span><h4>Load an example</h4><p>In the <b>📂 Load example</b> drop-down, pick <b>Bell Pair Φ⁺</b>. A card explains what you're looking at.</p><span class="mock">📂 Bell Pair Φ⁺ ▾</span></li>
+        <li><span class="n">3</span><h4>Play it step by step</h4><p>Press <b>▶</b> under the circuit. Watch each gate act on the Bloch spheres.</p><span class="mock">⏮ ◀ ▶ ▶| ⏭</span></li>
+        <li><span class="n">4</span><h4>Run the shots</h4><p>Press <b>▶ Run 1024 shots</b>. You'll see about half <b>00</b> and half <b>11</b>, and never 01 or 10.</p><span class="mock">▶ Run 1024 shots</span></li>
+      </ol>
+      <div class="flex gap-2 wrap mt-3">
+        <a class="btn btn-primary" href="lab.html#t=bell">Open the lab with the Bell pair loaded →</a>
+        <a class="btn btn-ghost" href="lesson.html?id=tut-first-run">Read the full step-by-step tutorial</a>
+      </div>
+      <h3 class="mt-4 mb-2">…or try it right here</h3>
+      <div data-widget="runner" data-ids="coin,interference,bell,ghz,w" data-start="bell"></div>
+    </section>
+
+    <!-- Playground -->
+    <section id="playground" class="section-sm">
+      <h2 class="g-h2">Gate playground</h2>
+      <p class="muted mb-3">A qubit's state is an <b>arrow on a sphere</b> (the Bloch sphere). The top is |0⟩, the bottom is |1⟩, and the equator holds the 50/50 states. Every gate rotates the arrow. Click gates and watch.</p>
+      <div data-widget="gates" id="gp"></div>
+      <div class="callout mt-2">💡 Try these: <b>H, H</b> (back to the start: interference) · <b>H, Z, H</b> (same as X) · <b>S, S</b> after H (same as Z) · <b>H</b> then <b>M</b> a few times (random!)</div>
+    </section>
+
+    <!-- Gate reference -->
+    <section id="gates" class="section-sm">
+      <h2 class="g-h2">Every gate, explained simply</h2>
+      <p class="muted mb-3">Each card gives an everyday analogy, what happens on the sphere, and a before → after table.</p>
+      <div class="grid grid-2" id="gateCards"></div>
+    </section>
+
+    <!-- States -->
+    <section id="states" class="section-sm">
+      <h2 class="g-h2">States: the six compass points of a qubit</h2>
+      <p class="muted mb-3">These six states sit at the ends of the X, Y and Z axes of the sphere. Click one to show it in the playground.</p>
+      <div class="table-wrap"><table class="table" id="states1"></table></div>
+
+      <h2 class="g-h2 mt-4">Entangled states: Bell, GHZ and W</h2>
+      <p class="muted mb-3">With two or more qubits, states can be <b>entangled</b>: the qubits no longer have separate answers, only a shared pattern. Pick a state, look at its recipe, then run it.</p>
+      <div data-widget="states"></div>
+
+      <div class="grid grid-2 mt-3">
+        <div class="card">
+          <h3>🧊 GHZ: all or nothing</h3>
+          <p class="text-2 mt-1"><span class="ket">(|000⟩ + |111⟩)/√2</span></p>
+          <p class="text-2 mt-1">Like three friends who either <b>all</b> come to the party or <b>all</b> stay home. If one friend is lost (measured or disturbed), the other two are no longer entangled.</p>
+        </div>
+        <div class="card">
+          <h3>🌐 W: one shared "1"</h3>
+          <p class="text-2 mt-1"><span class="ket">(|100⟩ + |010⟩ + |001⟩)/√3</span></p>
+          <p class="text-2 mt-1">Like one gift passed around three friends. Nobody knows who holds it until someone checks. If one friend leaves, the other two are <b>still entangled</b>, which is why W states are prized for quantum networks.</p>
+        </div>
+      </div>
+      <p class="mt-2"><a href="lesson.html?id=tut-w-state">Tutorial: build the W state yourself, step by step →</a></p>
+    </section>
+
+    <!-- Notation -->
+    <section id="notation" class="section-sm">
+      <h2 class="g-h2">Cheat sheet: reading the symbols</h2>
+      <div class="grid grid-3">
+        <div class="card cheat"><code>|0⟩  |1⟩</code><p><b>Kets.</b> The "|…⟩" bracket just means "a quantum state called…". |0⟩ and |1⟩ are the two basic states.</p></div>
+        <div class="card cheat"><code>α|0⟩ + β|1⟩</code><p><b>Superposition.</b> α and β are <b>amplitudes</b>: numbers (sometimes negative or complex) saying how much of each.</p></div>
+        <div class="card cheat"><code>P(1) = |β|²</code><p><b>Probability.</b> Square the amplitude: 0.71² ≈ 0.5, so 50%. Probabilities always add up to 100%.</p></div>
+        <div class="card cheat"><code>|10⟩</code><p><b>Several qubits.</b> In this lab, read left to right: q0 first. So |10⟩ means q0 = 1, q1 = 0.</p></div>
+        <div class="card cheat"><code>−  and  i</code><p><b>Phase.</b> Signs and i's don't change the odds on their own, but they decide whether paths add up or cancel (interference).</p></div>
+        <div class="card cheat"><code>1024 shots</code><p><b>Shots.</b> A measurement gives one random answer. Repeat it many times to see the odds as a histogram.</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-sm">
+      <h2 class="g-h2">FAQ</h2>
+      <div class="faq">
+        <details><summary>Do I need maths or coding?</summary><p>No. Everything starts with pictures and clicks. The Advanced and Pro tracks add maths gradually, and you can export any circuit to Qiskit Python code when you're ready.</p></details>
+        <details><summary>Is this a real quantum computer?</summary><p>It's an exact <b>simulator</b> running in your browser. For up to 5 qubits it gives exactly the same probabilities a perfect quantum computer would. You can even add noise to see how real hardware behaves.</p></details>
+        <details><summary>Why are results different every time I run?</summary><p>Quantum measurement is truly random. The probabilities are fixed, but each shot is a fresh roll of the dice. With 1024 shots the histogram gets close to the true odds.</p></details>
+        <details><summary>Why do the Bloch arrows shrink for entangled qubits?</summary><p>An entangled qubit has no state of its own; only the pair does. The lab shows this as a shorter arrow. The fully entangled qubits of a Bell pair have an arrow of length 0 (the centre).</p></details>
+        <details><summary>What's the difference between S and T?</summary><p>Both turn the phase around the Z axis: S by 90°, T by 45°. Two T's make an S, two S's make a Z.</p></details>
+        <details><summary>How do I earn XP and level up?</summary><p>Finish lessons (+50), lab missions (+75), tutorials (+30), articles (+20), perfect quizzes (+25) and the daily challenge (+30). There are 10 ranks, from Observer to Quantum Master, plus badges to collect.</p></details>
+      </div>
+    </section>
+
+    <!-- Finish -->
+    <section class="section-sm">
+      <div class="card cta-card center">
+        <h2>Finished the guide? 🎓</h2>
+        <p class="muted mt-1">Claim your XP, then pick your next step.</p>
+        <button class="btn btn-primary btn-lg mt-2" id="finishGuide">✓ I've finished the guide (+40 XP)</button>
+        <div class="flex gap-1 wrap mt-3" style="justify-content:center">
+          <a class="btn btn-ghost" href="learn.html">📚 Start the learning path</a>
+          <a class="btn btn-ghost" href="lesson.html?id=schrodingers-cat">🐱 Read: Schrödinger's cat</a>
+          <a class="btn btn-ghost" href="lab.html">🎯 Try the lab missions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/game.js"></script>
+  <script src="assets/js/quantum.js"></script>
+  <script src="assets/js/bloch.js"></script>
+  <script src="assets/js/widgets.js"></script>
+  <script>
+    (function () {
+      const { GATE_INFO, STATES1 } = QLWidgets;
+      const esc = QL.esc;
+      document.getElementById("gateCards").innerHTML = ["H", "X", "Y", "Z", "S", "T", "CX", "M"].map((g) => {
+        const i = GATE_INFO[g];
+        return `<article class="card gate-card" id="gate-${g}">
+          <div class="gc-head"><span class="gbtn g-${g} static">${g === "CX" ? "●⊕" : g}</span><div><h3>${esc(i.name)}</h3><span class="muted small">${esc(i.short)}</span></div></div>
+          <p class="mt-1">${esc(i.one)}</p>
+          <p class="text-2 small mt-1">🧠 <b>Analogy:</b> ${esc(i.analogy)}</p>
+          <p class="text-2 small">🌐 <b>On the sphere:</b> ${esc(i.sphere)}</p>
+          <table class="table gc-table"><thead><tr><th>Before</th><th>After</th></tr></thead><tbody>
+            ${i.rows.map(([a, b]) => `<tr><td class="mono">${esc(a)}</td><td class="mono">${esc(b)}</td></tr>`).join("")}
+          </tbody></table>
+          <div class="flex between wrap gap-1 small mt-1"><span class="muted">Matrix: <span class="mono">${esc(i.matrix)}</span></span></div>
+          <p class="gc-tip small">💡 ${esc(i.tip)}</p>
+        </article>`;
+      }).join("");
+
+      document.getElementById("states1").innerHTML = `<thead><tr><th>State</th><th>Written out</th><th>Where on the sphere</th><th>How to make it from |0⟩</th><th>Measuring gives</th><th></th></tr></thead><tbody>
+        ${STATES1.map((s) => `<tr><td class="mono"><b>${s.ket}</b></td><td class="mono">${s.formula}</td><td>${s.where}</td>
+          <td>${s.prep.length ? s.prep.map((g) => `<span class="gbtn g-${g} static sm">${g}</span>`).join(" ") : '<span class="muted">nothing: it\'s the start</span>'}</td>
+          <td>${s.odds}</td><td><button class="btn btn-sm btn-ghost" data-show="${s.id}">Show</button></td></tr>`).join("")}</tbody>`;
+
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-show]");
+        if (!b) return;
+        const chip = document.querySelector(`#gp .gp-starts .chip[data-s="${b.dataset.show}"]`);
+        if (chip) { chip.click(); const pg = document.getElementById("playground"); if (pg.scrollIntoView) pg.scrollIntoView({ behavior: "smooth" }); }
+      });
+
+      const fin = document.getElementById("finishGuide");
+      const sync = () => { if (QL.progress.isDone("guide")) { fin.textContent = "✓ Guide completed"; fin.disabled = true; } };
+      fin.onclick = () => { QL.progress.complete("guide", 40); QL.toast("🎓 Guide complete! +40 XP", "success"); sync(); };
+      sync();
+    })();
+  </script>
+</body>
+</html>
