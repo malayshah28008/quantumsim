@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /tests/
-Sitemap: https://malayshah01.github.io/qubitverse/sitemap.xml
+Sitemap: https://malayshah28008.github.io/quantumsim/sitemap.xml

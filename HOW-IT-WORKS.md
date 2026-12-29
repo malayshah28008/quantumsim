@@ -188,7 +188,7 @@ The full list is on the dashboard.
 | Demo-request form | Opens the visitor's email app | Set `contactFormEndpoint` (Formspree or similar) in `config.js` |
 | Support email / brand / price | `config.js` | Edit `supportEmail`, `brand`, `proPrice` |
 | Legal | `legal.html`: Terms, Privacy, Refunds (7-day money-back on the first payment), linked from the footer, sign-up and checkout | Have a lawyer review them, and add your business name and country before taking real money |
-| Hosting | GitHub Pages: `bash publish.sh` publishes to https://malayshah01.github.io/qubitverse/ | Optional: a custom domain (Settings → Pages → Custom domain) |
+| Hosting | GitHub Pages: `bash publish.sh` publishes to https://malayshah28008.github.io/quantumsim/ | Optional: a custom domain (Settings → Pages → Custom domain) |
 
 ---
 

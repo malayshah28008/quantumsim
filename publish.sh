@@ -6,9 +6,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-REPO="${REPO:-qubitverse}"
-read -rp "GitHub username [malayshah01]: " GH_USER
-GH_USER="${GH_USER:-malayshah01}"
+REPO="${REPO:-quantumsim}"
+read -rp "GitHub username [malayshah28008]: " GH_USER
+GH_USER="${GH_USER:-malayshah28008}"
 read -rsp "GitHub token (typing is hidden): " GH_TOKEN; echo
 
 api() {

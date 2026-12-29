@@ -1,6 +1,6 @@
 # QubitVerse — Virtual Quantum Lab
 
-**Live site:** https://malayshah01.github.io/qubitverse/  ·  [![Tests](https://github.com/malayshah01/qubitverse/actions/workflows/tests.yml/badge.svg)](https://github.com/malayshah01/qubitverse/actions/workflows/tests.yml)
+**Live site:** https://malayshah28008.github.io/quantumsim/  ·  [![Tests](https://github.com/malayshah28008/quantumsim/actions/workflows/tests.yml/badge.svg)](https://github.com/malayshah28008/quantumsim/actions/workflows/tests.yml)
 
 > New here? Read **[HOW-IT-WORKS.md](HOW-IT-WORKS.md)** for the plain-language tour of every page, the free vs Pro split, the XP rules, the demo vs real status and how to run the tests.
 
@@ -42,7 +42,7 @@ The script asks for your GitHub username and a token (input is hidden and never 
 - pushes the code
 - turns on GitHub Pages
 
-The site goes live at `https://<username>.github.io/qubitverse/` within 1–2 minutes. Run the same command to publish later changes.
+The site goes live at `https://<username>.github.io/quantumsim/` within 1–2 minutes. Run the same command to publish later changes.
 
 Token: github.com/settings/tokens → *Generate new token (classic)* → tick **repo** and **workflow**.
 
